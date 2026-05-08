@@ -1,0 +1,24 @@
+export type ThemeMode = 'light' | 'dark' | 'system'
+
+const STORAGE_KEY = 'theme'
+
+export function getStoredTheme(): ThemeMode {
+  const raw = localStorage.getItem(STORAGE_KEY)
+  if (raw === 'light' || raw === 'dark' || raw === 'system') return raw
+  return 'system'
+}
+
+export function setStoredTheme(mode: ThemeMode) {
+  localStorage.setItem(STORAGE_KEY, mode)
+}
+
+export function computeIsDark(mode: ThemeMode) {
+  if (mode === 'dark') return true
+  if (mode === 'light') return false
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+}
+
+export function applyThemeClass(isDark: boolean) {
+  document.documentElement.classList.toggle('dark', isDark)
+}
+

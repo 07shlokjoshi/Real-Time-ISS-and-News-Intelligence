@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    /* Warmer, more "dashboard" light theme */
+    @apply m-0 bg-[#faf7f0] text-zinc-900 antialiased;
+  }
+  html.dark body {
+    @apply bg-zinc-950 text-zinc-50;
+  }
+}
+
+.leaflet-container {
+  font: inherit;
+}
+
+.iss-div-icon {
+  background: transparent;
+  border: none;
+}
+
+.iss-marker {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: rgba(239, 68, 68, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
